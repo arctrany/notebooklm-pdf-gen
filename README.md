@@ -13,6 +13,32 @@ This repository contains the `SKILL.md` file, which is an Agent Skill designed f
 - Pulling the raw PDF artifacts and merging them securely locally
 - Applying targeted hotfixes (Slide Revision)
 
+## JSON Deck Spec Compiler
+
+For the AI Engineering deck workflow, `scripts/build_deck_spec.py` treats the JSON deck spec as the single maintainable source and compiles derived artifacts from it. The compiler validates the full workflow:
+
+```
+raw -> 用户意图确认 -> compile -> json -> 验证 -> bridge NotebookLM -> 生成
+```
+
+It also validates and emits the incremental edit chain, positive examples, and negative examples from `workflow_model`.
+
+Default compile command for the current local deck:
+
+```bash
+python3 scripts/build_deck_spec.py
+```
+
+Portable usage for another deck:
+
+```bash
+python3 scripts/build_deck_spec.py \
+  --root /path/to/deck-workspace \
+  --deck-json /path/to/deck.deck.json \
+  --pdf /path/to/reference.pdf \
+  --compiled-root /path/to/compiled
+```
+
 ---
 
 ## 🛠 Prerequisites & Environment Setup
